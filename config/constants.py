@@ -27,7 +27,7 @@ RATE_MAX_5S = 90
 APP_TITLE = "RENTRI Manager - Complete Edition"
 APP_VERSION = "2.0"
 
-# Modern color palette
+# Modern color palette (identica)
 COLORS = {
     "primary": "#1f538d",
     "secondary": "#14375e",
@@ -44,3 +44,10 @@ COLORS = {
 # Theme settings
 DEFAULT_THEME = "dark"
 DEFAULT_COLOR_THEME = "blue"
+
+# NEW: Timeout e tentativi per verifica stato API
+API_STATUS_TIMEOUT_S = 5
+API_STATUS_RETRY = 1  # tentativo extra rapido
+
+# NEW: Altezza massima del logo (ridimensionato proporzionalmente, nessun crop)
+LOGO_MAX_HEIGHT = 120

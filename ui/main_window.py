@@ -15,6 +15,8 @@ import customtkinter as ctk
 from tkinter import filedialog, messagebox
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+import threading
+from tkinter import messagebox
 
 from PIL import Image
 from cryptography import x509
@@ -37,7 +39,7 @@ from utils.certificate import (
     get_certificate_dates, format_date, is_certificate_expired
 )
 from utils.logger import dbg
-
+from ui.views.api_status_view import APIStatusView
 # Set modern theme
 ctk.set_appearance_mode(DEFAULT_THEME)
 ctk.set_default_color_theme(DEFAULT_COLOR_THEME)
@@ -78,6 +80,8 @@ class ModernRentriManager:
         
         # Settings and data
         self.settings = SettingsManager(SETTINGS_FILE)
+        self.api_status_verified = bool(self.settings.get("api_status_verified", False))
+
         self.db = FornitoriDB(CONF_FILE)
         self.rest = None
         self.current_blocchi = []
@@ -163,6 +167,8 @@ class ModernRentriManager:
             ("blocks", "📋 Blocchi", self.show_blocks_view),
             ("vidimation", "✅ Vidimazione", self.show_vidimation_view),
             ("fir_management", "🗑️ Gestione FIR", self.show_fir_management_view),  # SEZIONE AGGIORNATA
+            ("api_status", "🩺 Stato API", self.show_api_status_view),
+
         ]
         
         for key, text, command in sections:
@@ -385,6 +391,13 @@ class ModernRentriManager:
         except Exception as e:
             messagebox.showerror("Errore", f"Errore durante l'aggiornamento del certificato:\n{str(e)}")
     
+    def show_api_status_view(self):
+        self.set_active_nav("api_status")
+        self.clear_content()
+        view = APIStatusView(self.content_frame, self.rest)
+        view.grid(row=0, column=0, sticky="nsew")
+
+
     def show_dashboard(self):
         self.set_active_nav("dashboard")
         self.clear_content()
@@ -457,6 +470,12 @@ class ModernRentriManager:
                 hover_color=COLORS["accent"]
             )
             vidim_btn.grid(row=0, column=1, padx=(10, 20), pady=20, sticky="ew")
+    
+    def show_api_status_view(self):
+           self.set_active_nav("api_status")
+           self.clear_content()
+           view = APIStatusView(self.content_frame, self.rest)
+           view.grid(row=0, column=0, sticky="nsew")
     
     def show_supplier_selection(self):
         self.set_active_nav("suppliers")
